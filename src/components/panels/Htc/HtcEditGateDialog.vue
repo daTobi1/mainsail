@@ -3,19 +3,28 @@
         <v-card>
             <v-card-title>Edit Gate {{ gateIndex }}</v-card-title>
             <v-card-text>
-                <v-text-field
-                    v-model="form.color"
-                    label="Color (Hex)"
-                    placeholder="#FF0000"
-                    dense
-                    outlined
-                    class="mb-2">
-                    <template #prepend>
+                <div class="htc-color-row mb-4">
+                    <label class="htc-color-label">Color</label>
+                    <div class="htc-color-picker-wrap">
                         <span
-                            class="htc-color-preview"
-                            :style="{ backgroundColor: form.color || '#555' }" />
-                    </template>
-                </v-text-field>
+                            class="htc-color-swatch"
+                            :style="{ backgroundColor: colorWithHash }"
+                            @click="$refs.colorInput.click()" />
+                        <input
+                            ref="colorInput"
+                            type="color"
+                            class="htc-color-input-native"
+                            :value="colorWithHash"
+                            @input="onColorPick($event.target.value)" />
+                        <v-text-field
+                            v-model="form.color"
+                            placeholder="E53935"
+                            dense
+                            outlined
+                            hide-details
+                            class="htc-color-hex-field" />
+                    </div>
+                </div>
                 <v-text-field
                     v-model="form.material"
                     label="Material"
@@ -78,6 +87,11 @@ export default class HtcEditGateDialog extends Mixins(HtcMixin) {
         this.$emit('input', val)
     }
 
+    get colorWithHash(): string {
+        const hex = this.form.color || '555555'
+        return hex.startsWith('#') ? hex : `#${hex}`
+    }
+
     @Watch('value')
     onOpen(val: boolean) {
         if (val) {
@@ -89,9 +103,13 @@ export default class HtcEditGateDialog extends Mixins(HtcMixin) {
         }
     }
 
+    onColorPick(value: string) {
+        this.form.color = value.replace('#', '')
+    }
+
     save() {
         const parts = [`HTC_SET_GATE GATE=${this.gateIndex}`]
-        parts.push(`COLOR=${this.form.color}`)
+        parts.push(`COLOR=${this.form.color.replace('#', '')}`)
         parts.push(`MATERIAL=${this.form.material}`)
         parts.push(`TEMP=${this.form.temperature}`)
         parts.push(`NAME=${this.form.name}`)
@@ -103,11 +121,47 @@ export default class HtcEditGateDialog extends Mixins(HtcMixin) {
 </script>
 
 <style scoped>
-.htc-color-preview {
-    width: 20px;
-    height: 20px;
+.htc-color-row {
+    display: flex;
+    flex-direction: column;
+}
+
+.htc-color-label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 4px;
+}
+
+.htc-color-picker-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.htc-color-swatch {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    display: inline-block;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.htc-color-swatch:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.htc-color-input-native {
+    width: 0;
+    height: 0;
+    padding: 0;
+    border: none;
+    visibility: hidden;
+    position: absolute;
+}
+
+.htc-color-hex-field {
+    max-width: 140px;
 }
 </style>
