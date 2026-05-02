@@ -37,6 +37,7 @@
         </template>
 
         <v-card-text>
+            <htc-status-bar />
             <htc-gate-overview @edit-gate="openEditGate" />
             <htc-ttg-map @edit-ttg="showEditTtgDialog = true" />
             <htc-endless-spool @edit-groups="showEditGroupsDialog = true" />
@@ -54,6 +55,7 @@
 import { Component, Mixins } from 'vue-property-decorator'
 import HtcMixin from '@/components/panels/Htc/HtcMixin'
 import Panel from '@/components/ui/Panel.vue'
+import HtcStatusBar from '@/components/panels/Htc/HtcStatusBar.vue'
 import HtcGateOverview from '@/components/panels/Htc/HtcGateOverview.vue'
 import HtcTtgMap from '@/components/panels/Htc/HtcTtgMap.vue'
 import HtcEndlessSpool from '@/components/panels/Htc/HtcEndlessSpool.vue'
@@ -67,6 +69,7 @@ import { mdiTools, mdiDotsVertical, mdiRefresh } from '@mdi/js'
 @Component({
     components: {
         Panel,
+        HtcStatusBar,
         HtcGateOverview,
         HtcTtgMap,
         HtcEndlessSpool,
