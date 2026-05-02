@@ -117,6 +117,7 @@ export const allDashboardPanels = [
     'miniconsole',
     'miscellaneous',
     'spoolman',
+    'htc',
     'mmu',
     'temperature',
     'webcam',
