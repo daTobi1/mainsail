@@ -11,7 +11,8 @@
             :name="gateFilamentNames[ttgMap[t - 1] ?? (t - 1)]"
             :status="gateStatus[ttgMap[t - 1] ?? (t - 1)]"
             :is-active="activeTool === (t - 1)"
-            @edit="$emit('edit-gate', $event)" />
+            @edit="$emit('edit-gate', $event)"
+            @assign-spool="$emit('assign-spool', $event)" />
     </div>
 </template>
 

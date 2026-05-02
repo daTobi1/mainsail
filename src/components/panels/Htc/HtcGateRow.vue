@@ -13,6 +13,9 @@
         </span>
         <span v-else class="htc-gate-empty">empty</span>
         <v-spacer />
+        <v-btn icon x-small class="mr-1" @click="$emit('assign-spool', gateIndex)">
+            <v-icon small>{{ mdiDatabaseEdit }}</v-icon>
+        </v-btn>
         <v-btn icon x-small @click="$emit('edit', gateIndex)">
             <v-icon small>{{ mdiPencil }}</v-icon>
         </v-btn>
@@ -23,12 +26,13 @@
 import Component from 'vue-class-component'
 import Vue from 'vue'
 import { Prop } from 'vue-property-decorator'
-import { mdiArrowRight, mdiPencil } from '@mdi/js'
+import { mdiArrowRight, mdiPencil, mdiDatabaseEdit } from '@mdi/js'
 
 @Component
 export default class HtcGateRow extends Vue {
     mdiArrowRight = mdiArrowRight
     mdiPencil = mdiPencil
+    mdiDatabaseEdit = mdiDatabaseEdit
 
     @Prop({ required: true }) readonly toolIndex!: number
     @Prop({ required: true }) readonly gateIndex!: number
